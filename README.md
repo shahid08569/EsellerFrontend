@@ -1,59 +1,148 @@
-# EsellerFrontend
+# Eseller Frontend Applications
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.5.
+Enterprise Multi-Vendor E-Commerce Platform Client Applications built with Angular 22, TypeScript, Tailwind CSS, and Signals.
 
-## Development server
+## Overview
 
-To start a local development server, run:
+Eseller Frontend is an Angular multi-project workspace housing the user-facing web applications that interface with the Eseller Backend API. The architecture provides tailored portals for shoppers, merchants, operations partners, affiliates, and platform administrators.
 
-```bash
-ng serve
-```
+## Project Structure
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The workspace contains four distinct client applications configured under the `projects/` directory:
 
-## Code scaffolding
+1. **eseller-customer** (`projects/eseller-customer`)
+   - Public customer marketplace storefront (`esellerglobal.com`).
+   - Catalog browsing, multi-category search, product details, customer reviews.
+   - Shopping cart, multi-vendor checkout flow, order status tracking.
+   - Customer account dashboard, saved delivery addresses, wishlist, and profile management.
+   - Real-time customer support chat and order update notifications.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+2. **eseller-seller** (`projects/eseller-seller`)
+   - Merchant control center (`seller.esellerglobal.com`).
+   - Product catalog management, variants, inventory counts, pricing.
+   - Order fulfillment workflow: accept, pack, mark shipped, upload tracking details.
+   - Financial ledger: sales revenue, platform fees, wallet balance, withdrawal requests.
+   - Store settings, merchant profile, working hours, and shop banners.
 
-```bash
-ng generate component component-name
-```
+3. **eseller-admin** (`projects/eseller-admin`)
+   - Platform administration and partner portal (`admin.esellerglobal.com`).
+   - Dual interface serving Super Administrators and Operations / Channel Partners.
+   - Partner view: Scoped visibility strictly limited to partner-referred shops and referral orders.
+   - SuperAdmin view: Global platform metrics, user management, shop approvals, categories, financial controls.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+4. **eseller-affiliate** (`projects/eseller-affiliate`)
+   - Marketing affiliate portal (`affiliate.esellerglobal.com`).
+   - Campaign generation, custom tracking links, conversion analytics.
+   - Commission rates, referral rewards, and payout history.
 
-```bash
-ng generate --help
-```
+## Tech Stack
 
-## Building
+- Framework: Angular 22 (Standalone Components Architecture)
+- Language: TypeScript 5.x
+- Styling: Tailwind CSS 4.x
+- Reactive State: Angular Signals and RxJS 7.x
+- Real-Time Communication: Microsoft SignalR Client
+- Slider and Carousels: Swiper
+- Loading and Progress: ngx-loading-bar
+- Build System: Angular CLI / Angular Build (Vite/esbuild backend)
+- Hosting and CDN: Cloudflare Pages
 
-To build the project run:
+## Getting Started
 
-```bash
-ng build
-```
+### Prerequisites
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- Node.js version 22.0.0 or higher
+- npm version 10.9.0 or higher
+- Git
 
-## Running unit tests
+### Installation
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/shahid08569/EsellerFrontend.git
+   cd EsellerFrontend
+   ```
 
-```bash
-ng test
-```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-## Running end-to-end tests
+### Development Servers
 
-For end-to-end (e2e) testing, run:
+Run any of the applications independently on local development servers:
 
-```bash
-ng e2e
-```
+- Customer Marketplace:
+  ```bash
+  npm run start:customer
+  ```
+  Runs on `http://localhost:4200` by default.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- Seller Center:
+  ```bash
+  npm run start:seller
+  ```
+  Runs on `http://localhost:4201` by default.
 
-## Additional Resources
+- Admin and Partner Portal:
+  ```bash
+  npm run start:admin
+  ```
+  Runs on `http://localhost:4202` by default.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Affiliate Portal:
+  ```bash
+  npm run start:affiliate
+  ```
+  Runs on `http://localhost:4203` by default.
+
+### Building for Production
+
+Compile production bundles for individual applications:
+
+- Build Customer Marketplace:
+  ```bash
+  npm run build:customer
+  ```
+
+- Build Seller Center:
+  ```bash
+  npm run build:seller
+  ```
+
+- Build Admin and Partner Portal:
+  ```bash
+  npm run build:admin
+  ```
+
+- Build Affiliate Portal:
+  ```bash
+  npm run build:affiliate
+  ```
+
+- Build All Applications:
+  ```bash
+  npm run build:all
+  ```
+
+Output artifacts are generated in the `dist/` directory.
+
+### Cloudflare Pages Deployment Builds
+
+Specialized build scripts for Cloudflare Pages continuous integration:
+
+- `npm run build:customer:cf`
+- `npm run build:seller:cf`
+- `npm run build:admin:cf`
+- `npm run build:affiliate:cf`
+
+## Shared Features and Modules
+
+- Global Country and State dataset: Comprehensive support for 250 countries and 5,200+ first-level administrative divisions (states, provinces, territories, governorates, regions).
+- Searchable dropdown components with keyboard navigation and instant autocomplete filtering.
+- Auth interceptors and secure token management.
+- Standardized UI error handling and toast notifications.
+
+## License
+
+Proprietary. All rights reserved.
